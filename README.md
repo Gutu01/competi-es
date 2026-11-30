@@ -1,0 +1,2 @@
+# competi-es
+para competição

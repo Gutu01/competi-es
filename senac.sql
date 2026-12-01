@@ -7,12 +7,12 @@ USE senac;
 CREATE TABLE PARTICIPANTES_EVENTO(
 	id_participantes_evento INTEGER auto_increment PRIMARY KEY,
     nome VARCHAR(100) NOT NULL CHECK (TRIM(nome) <> ''),
-    cpf char(11) NOT NULL
+    cpf char(11) UNIQUE NOT NULL
 );
 
 CREATE TABLE EVENTO(
 	id_evento INTEGER auto_increment PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL CHECK (TRIM(nome) <> ''),
+    nome VARCHAR(100) NOT NULL UNIQUE CHECK (TRIM(nome) <> ''),
     capacidade_maxima smallint NOT NULL CHECK (capacidade_maxima > 0),
     data date NOT NULL
 );
@@ -33,7 +33,7 @@ CREATE TABLE VENDA(
 
 CREATE TABLE INGRESSO(
 	id_ingresso INTEGER auto_increment PRIMARY KEY,
-    codigo char(8) NOT NULL CHECK (TRIM(codigo) <> ''),
+    codigo char(8) NOT NULL UNIQUE CHECK (TRIM(codigo) <> ''),
     status bit default 0,
     id_venda INTEGER NOT NULL CHECK (id_venda > 0),
     id_setor INTEGER NOT NULL CHECK (id_setor > 0),
@@ -46,14 +46,14 @@ CREATE TABLE INGRESSO(
 
 CREATE TABLE PERFIL(
 	id_perfil INTEGER auto_increment PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL CHECK (TRIM(nome) <> '')
+    nome VARCHAR(100) UNIQUE NOT NULL CHECK (TRIM(nome) <> '')
 );
 
 CREATE TABLE USUARIO(
 	id_usuario INTEGER auto_increment PRIMARY KEY,
     nome VARCHAR(100) NOT NULL CHECK (TRIM(nome) <> ''),
-    cpf char(11) NOT NULL CHECK (TRIM(cpf) <> ''),
-    email varchar(100) NOT NULL CHECK (TRIM(email) <> ''),
+    cpf char(11) UNIQUE NOT NULL CHECK (TRIM(cpf) <> ''),
+    email varchar(100) UNIQUE NOT NULL CHECK (TRIM(email) <> ''),
     senha_hash VARCHAR(255) NOT NULL CHECK (TRIM(senha_hash) <> ''),
     id_perfil INTEGER NOT NULL CHECK (id_perfil > 0),
     
@@ -84,7 +84,7 @@ INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES
 INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("H5J8C3Z7", 2, 2, 2);
 INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("P9D4F2Y6", 2, 2, 2);
 INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("G1B7S5X8", 2, 2, 2);
-INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("G1B7S5X8", 2, 2, 2);
+INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("G2B7S5X8", 2, 2, 2);
 INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("W8V3N6T1", 3, 2, 3);
 INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("C2Z7R5H9", 4, 2, 4);
 INSERT INTO INGRESSO(codigo, id_venda, id_setor, id_participantes_evento) VALUES ("F6Y1D8P3", 4, 2, 4); 
@@ -100,3 +100,8 @@ INSERT INTO usuario(nome,cpf,email,senha_hash,id_perfil) VALUES ("Geraldo Mendes
 INSERT INTO usuario(nome,cpf,email,senha_hash,id_perfil) VALUES ("Roberto Silva", "14578459868","roberto@outlook.com", SHA2('14587415', 256), 1);
 INSERT INTO usuario(nome,cpf,email,senha_hash,id_perfil) VALUES ("Luan Gabriel", "14578458965","luan@hotmail.com", SHA2('126526', 256), 2);
 INSERT INTO usuario(nome,cpf,email,senha_hash,id_perfil) VALUES ("Marilia Natô Moura", "14523658962","marilia@hotmail.com", SHA2('155414596', 256), 2);
+
+CREATE INDEX idx_cpf_participante ON PARTICIPANTES_EVENTO(cpf);
+CREATE INDEX idx_cpf_usuario ON USUARIO(cpf);
+CREATE INDEX idx_codigo ON INGRESSO(codigo);
+CREATE INDEX idx_id_evento ON EVENTO(id_evento);

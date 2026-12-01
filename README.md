@@ -1,2 +1,1 @@
-# competi-es
-para competição
+Só exportar no phpmyadmin o senac.sql

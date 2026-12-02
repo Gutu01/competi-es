@@ -26,7 +26,7 @@ CREATE TABLE PERFIL(
 	id_perfil INTEGER auto_increment PRIMARY KEY,
     nome_perfil varchar(100) UNIQUE NOT NULL CHECK (TRIM(nome_perfil) <> '')
 );
-
+ 
 CREATE TABLE USUARIO(
 	id_usuario INTEGER auto_increment PRIMARY KEY,
     nome_usuario varchar(100) NOT NULL CHECK (TRIM(nome_usuario) <> ''),

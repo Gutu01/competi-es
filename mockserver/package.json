@@ -1,0 +1,12 @@
+{
+  "name": "mockserver",
+  "version": "0.2.0",
+  "description": "Servidor Simulado para prática do protocolo de comunicação HTTP (arquitetura de rede Cliente-Server)",
+  "license": "ISC",
+  "author": "Gustavo Martins Villa",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

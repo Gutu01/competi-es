@@ -1,5 +1,7 @@
 import { useState } from "react";
-import Input from "./components/Input";
+import Input from "../components/Input";
+import { Link } from "react-router";
+import Button from "../components/Button";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -20,7 +22,9 @@ const Login = () => {
     >
       <div className="flex flex-col items-center justify-center gap-2">
         {/* mb-4 é margin bottom 4 */}
-        <img className="mb-4" src="./logo.png" alt="" />
+        <Link to="/">
+          <img className="mb-4" src="./logo.png" alt="" />
+        </Link>
         <Input
           placeholder="Email"
           type="email"
@@ -32,9 +36,10 @@ const Login = () => {
           onChange={(e) => setSenha(e.target.value)}
         ></Input>
 
-        <button className="w-full cursor-pointer rounded-md bg-[#c92A0E] py-2 text-sm font-bold text-white">
-          Login
-        </button>
+        <Button title="Login" />
+        <Link to="/register" className="w-full">
+          <Button title="Não tenho uma conta" variant="outline" />
+        </Link>
       </div>
     </form>
   );

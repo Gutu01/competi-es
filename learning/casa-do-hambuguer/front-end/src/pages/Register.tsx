@@ -1,5 +1,7 @@
 import { useState } from "react";
-import Input from "./components/Input";
+import Input from "../components/Input";
+import { href, Link } from "react-router";
+import Button from "../components/Button";
 
 const Login = () => {
   const [name, setName] = useState("");
@@ -10,7 +12,7 @@ const Login = () => {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    console.log({name, email, password, ConfirmPassword, cep});
+    console.log({ name, email, password, ConfirmPassword, cep });
   }
 
   return (
@@ -20,7 +22,10 @@ const Login = () => {
     >
       <div className="flex flex-col items-center justify-center gap-2">
         {/* mb-4 é margin bottom 4 */}
-        <img className="mb-4" src="./logo.png" alt="" />
+        <Link to="/">
+          <img className="mb-4" src="./logo.png" alt="" />
+        </Link>
+
         <Input
           placeholder="Nome"
           type="text"
@@ -47,9 +52,10 @@ const Login = () => {
           onChange={(e) => setCEP(e.target.value)}
         />
 
-        <button className="w-full cursor-pointer rounded-md bg-[#c92A0E] py-2 text-sm font-bold text-white">
-          Login
-        </button>
+        <Button title="Criar conta" />
+        <Link to="/Login" className="w-full">
+          <Button title="já tenho uma conta" variant="outline" />
+        </Link>
       </div>
     </form>
   );
